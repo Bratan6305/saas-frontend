@@ -1,12 +1,14 @@
+import { memo } from "react";
+
 type ChatItemProps = {
   name: string;
   lastMessage: string;
-  isActive: boolean; 
+  isActive: boolean;
   onClick: () => void;
   status: string;
 };
 
-export const ChatItem = ({ name, lastMessage, onClick, isActive, status, }: ChatItemProps) => {
+const ChatItemBase = ({ name, lastMessage, onClick, isActive, status }: ChatItemProps) => {
   return (
       <div
            onClick={onClick}
@@ -22,3 +24,5 @@ export const ChatItem = ({ name, lastMessage, onClick, isActive, status, }: Chat
     </div>
   );
 };
+
+export const ChatItem = memo(ChatItemBase);
