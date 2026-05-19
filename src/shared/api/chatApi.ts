@@ -13,8 +13,9 @@ export type MessageDto = {
 
 export type ConversationDto = {
   id: string;
-  status: "NEW" | "ACTIVE" | "WAITING" | "CLOSED";
+  status: "open" | "pending" | "resolved" | "closed";
   contactId: string;
+  tenantId: string;
   lastMessageAt?: string;
 };
 
@@ -24,6 +25,7 @@ export type Message = {
   isMine: boolean;
   status: "sending" | "sent" | "failed";
   createdAt: string;
+  conversationId?: string;
 };
 
 export type Chat = {
@@ -31,7 +33,16 @@ export type Chat = {
   title: string;
   messages: Message[];
   lastMessage?: string;
-  status: "NEW" | "ACTIVE" | "WAITING" | "CLOSED";
+  lastMessageAt?: string;
+  status: "NEW" | "OPEN" | "PENDING" | "CLOSED";
+  tenantId: string;
+  contactId?: string;
+  assignedToId?: string | null;
+  unreadCount: number;
+  isDemo?: boolean;
+  channel?: string;
+  telegramChannelId?: string | null;
+  reminder?: string | null;
 };
 
 export type Chats = Chat[];
